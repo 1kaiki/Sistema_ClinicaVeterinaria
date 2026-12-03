@@ -1,34 +1,35 @@
-# Sistema Clínica Veterinária
+# Veterinary Clinic System
 
-Sistema em Java, executado no console, para gestão de uma clínica veterinária: cadastro, consulta, atualização e remoção de animais, produtos e vendas.
+A console application in Java for managing a veterinary clinic: register, search, update and delete animals, products and sales.
 
-> Projeto final da disciplina de Programação Orientada a Objetos (POO) do curso Técnico em Informática, Colégio SATC.
+> Final project for the Object-Oriented Programming course in the IT Technician program at Colégio SATC (2026). The program's interface is in Portuguese.
 
-## Funcionalidades
+## Features
 
-Animais (cães e gatos)
-- Cadastro com código, nome, idade e raça
-- Busca, atualização e remoção por código
+**Animals (dogs and cats)**
+- Register with name and age, plus breed and size (dogs) or breed and coat (cats); the code is generated automatically
+- Search, update and delete by code
 
-Produtos (rações, brinquedos e medicamentos)
-- Cadastro com código, nome e preço
-- Busca, atualização e remoção por código
+**Products (pet food, toys and medicine)**
+- Register with name and price, plus type-specific fields: brand and weight (food), material and recommended size (toys), manufacturer and expiration date (medicine)
+- Search, update and delete by code
 
-Vendas
-- Registro de venda vinculada a um produto, com código único
-- Busca e remoção por código (para corrigir uma venda, ela é removida e registrada novamente)
+**Sales**
+- Register a sale linking an animal and a product, with date, quantity and total calculated from the product price
+- Search and delete by code (to fix a sale, delete it and register it again)
 
-## Conceitos de POO aplicados
+All inputs are validated (empty names, invalid ages and prices, unknown codes).
 
-| Conceito | Onde aparece |
+## OOP concepts applied
+
+| Concept | Where it appears |
 |---|---|
-| Classes abstratas | `Animal` e `Produto` definem a base comum |
-| Herança | `Cao` e `Gato` herdam de `Animal`; `Racao`, `Brinquedo` e `Medicamento` herdam de `Produto` |
-| Polimorfismo | Animais e produtos são tratados pela classe base nas listagens e buscas |
-| Encapsulamento | Atributos privados com acesso por getters e setters |
-| Associação | `Venda` está associada a um `Produto` |
+| Inheritance | `Cao` and `Gato` extend `Animal`; `Racao`, `Brinquedo` and `Medicamento` extend `Produto` |
+| Polymorphism | Each subclass overrides `mostrarDados()`, and the menus store everything in `Animal[]` and `Produto[]` arrays |
+| Encapsulation | Fields are `private` in the subclasses and `protected` in the base classes, accessed through getters and setters |
+| Type checking | `instanceof` decides which specific fields to ask for when updating a dog, cat or product |
 
-## Diagrama de classes
+## Class diagram
 
 ```mermaid
 classDiagram
@@ -37,56 +38,66 @@ classDiagram
     Produto <|-- Racao
     Produto <|-- Brinquedo
     Produto <|-- Medicamento
-    Venda --> Produto
     class Animal {
-        <<abstract>>
-        -int codigo
-        -String nome
-        -int idade
+        #int codigo
+        #String nome
+        #int idade
+        +mostrarDados()
+    }
+    class Cao {
         -String raca
+        -String porte
+    }
+    class Gato {
+        -String raca
+        -String pelagem
     }
     class Produto {
-        <<abstract>>
-        -int codigo
-        -String nome
-        -double preco
+        #int codigo
+        #String nome
+        #double preco
+        +mostrarDados()
     }
     class Venda {
         -int codigo
-        -Produto produto
+        -String data
+        -int codigoAnimal
+        -int codigoProduto
+        -int quantidade
+        -double total
     }
 ```
 
-## Exemplo de uso
+## Sample usage
 
 ```
-===== CLÍNICA VETERINÁRIA =====
-1 - Animais
-2 - Produtos
-3 - Vendas
+===== CLÍNICA VETERINARIA =====
+1 - Cadastrar
+2 - Pesquisar
+3 - Alterar
+4 - Excluir
 0 - Sair
-Escolha uma opção:
 ```
 
-> Ajuste este bloco para ficar igual ao menu real do seu programa, ou substitua por um print do terminal.
+Each option opens a submenu to choose between Animal, Produto (product) and Venda (sale).
 
-## Tecnologias
+## Tech stack
 
 - Java
-- Programação Orientada a Objetos
-- `Scanner` para entrada de dados no console
+- Object-oriented programming
+- `Scanner` for console input
 
-## Como rodar
+## How to run
 
 ```bash
 git clone https://github.com/1kaiki/Sistema_ClinicaVeterinaria.git
-cd Sistema_ClinicaVeterinaria/src
+cd Sistema_ClinicaVeterinaria
 javac *.java
 java Main
 ```
 
-Ou abra a pasta no IntelliJ IDEA, Eclipse ou NetBeans e execute a classe `Main`.
+Or open the folder in IntelliJ IDEA, Eclipse or NetBeans and run the `Main` class.
 
-## Autor
+## Author
 
-Kaiki Mariano
+**Kaiki Pereira Mariano**: [LinkedIn](https://www.linkedin.com/in/kaiki-mariano) · [GitHub](https://github.com/1kaiki)
